@@ -516,4 +516,11 @@ void loop(void) {
             Serial1.print("readData err: "); Serial1.println(state);
         }
     }
+    // ── Enter SLEEP until next interrupt ─────────────────────────────────────
+    // __WFI() halts the CPU in SLEEP mode until any interrupt fires:
+    //   - SysTick (every 1ms) keeps millis() running → ADVERT/heartbeat timing
+    //     and IWatchdog.reload() still work (loop re-runs each tick)
+    //   - DIO1 (PC15) interrupt wakes on incoming packet → sets rx_flag
+    // This reduces CPU power vs. spinning the loop continuously.
+    __WFI();
 }
